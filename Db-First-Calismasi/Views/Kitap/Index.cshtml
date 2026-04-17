@@ -1,0 +1,49 @@
+﻿@model List<Db_First_Calismasi.Models.Kitaplar>
+
+@{
+    ViewData["Title"] = "Kitap Listesi";
+}
+
+<h2>Kayıtlı Kitaplar</h2>
+
+<a asp-action="Ekle">Yeni Kitap Kaydet</a>
+<br /><br />
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Kitap Id</th>
+            <th>Kitap Adı</th>
+            <th>Yazar Adı</th>
+            <th>Isbn</th>
+            <th>Sayfa Sayısı</th>
+            <th>Konu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="5">Kayıtlı kitap bulunamadı.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.KitapId</td>                            
+                    <td>@item.KitapAdi</td>
+                    <td>@item.YazarAdi</td>
+                    <td>@item.Isbn</td>
+                    <td>@item.SayfaSayisi</td>
+                    <td>@item.Konu</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<br />
+
+<a asp-controller="Home" asp-action="Index">Ana Sayfaya Dön</a>

@@ -1,0 +1,41 @@
+﻿@model Db_First_Calismasi.Models.Kitaplar
+
+@{
+    ViewData["Title"] = "Yeni Kitap Ekle";
+}
+
+<h2>Yeni Kitap Ekle</h2>
+
+<form asp-action="Ekle" method="post">
+    <div>
+        <label asp-for="KitapAdi">Kitap Adı:</label>
+        <input asp-for="KitapAdi" required />
+    </div>
+    <br />
+    
+    <div>
+        <label asp-for="YazarAdi">Yazar Adı:</label>
+        <input asp-for="YazarAdi" required />
+    </div>
+    <br />
+
+    <div>
+        <label asp-for="SayfaSayisi">Sayfa Sayısı:</label>
+        <input asp-for="SayfaSayisi" required />
+    </div>
+    <br />
+
+    <div>
+        <label asp-for="Konu">Konu:</label>
+        <input asp-for="Konu" required />
+    </div>
+    <br />
+    
+    <div>
+        <label asp-for="Isbn">ISBN:</label>
+        <input asp-for="Isbn" required />
+    </div>
+    <br />
+    
+    <button type="submit">Kaydet</button>
+</form>
